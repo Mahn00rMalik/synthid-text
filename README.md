@@ -16,9 +16,11 @@ This fork adds two things not in the upstream repository:
     <https://mahn00rmalik.github.io/synthid-text/>.
 *   **A Gradio playground**, in [`hf_space/`](hf_space/), for experimenting with
     the watermarking and detection parameters interactively and for
-    understanding dual-key speculative decoding. Run it locally with
+    understanding dual-key speculative decoding. Try it live on
+    [Hugging Face Spaces](https://huggingface.co/spaces/MahnoorMalik/synth-id-text),
+    run it locally with
     `pip install -r hf_space/requirements.txt && python hf_space/app.py`, or
-    deploy it as a Hugging Face Space (see [`hf_space/README.md`](hf_space/README.md)).
+    deploy your own Space (see [`hf_space/README.md`](hf_space/README.md)).
 
 Both the explainer website and the Gradio playground's code were generated
 with Claude, based on the [Nature paper][nature-paper], this
