@@ -1,21 +1,17 @@
----
-title: SynthID Text Playground
-emoji: 💧
-colorFrom: blue
-colorTo: indigo
-sdk: gradio
-sdk_version: 6.34.0
-app_file: app.py
-pinned: false
-license: apache-2.0
----
-
 # SynthID Text Playground
 
-An interactive playground for [SynthID Text](https://github.com/Mahn00rMalik/synthid-text),
-the tournament watermarking and detection scheme from the Nature paper
+An interactive playground for SynthID Text, the tournament watermarking and
+detection scheme for LLM-generated text introduced by Google DeepMind in the
+Nature paper
 ["Scalable watermarking for identifying large language model outputs"](https://doi.org/10.1038/s41586-024-08025-4)
-(Dathathri et al., 2024).
+(Dathathri et al., 2024), building on their original open-source
+implementation at
+[google-deepmind/synthid-text](https://github.com/google-deepmind/synthid-text).
+
+This Space is part of [a fork](https://github.com/Mahn00rMalik/synthid-text)
+of that repository. This app's code was generated with the help of
+[Claude](https://claude.com) (Anthropic), based on the paper above and the
+original SynthID Text source.
 
 Two tabs:
 
@@ -36,24 +32,19 @@ Two tabs:
 ## What's vendored here
 
 This Space vendors a subset of the
-[`synthid-text`](https://github.com/Mahn00rMalik/synthid-text) package —
+[`synthid-text`](https://github.com/google-deepmind/synthid-text) package —
 `hashing_function.py`, `logits_processing.py`, `synthid_mixin.py`,
 `speculative_engine.py`, `detector_frequentist.py` — under `synthid_text/`,
 so the Space has no JAX/Flax/optax/scikit-learn dependency. The trainable
 **Bayesian detector** is not included; see the full repository for it.
 
-## Deploying
+## Credit
 
-1. Create a new [Hugging Face Space](https://huggingface.co/new-space) with
-   the Gradio SDK.
-2. Clone it locally and copy the contents of this `hf_space/` directory
-   (`app.py`, `requirements.txt`, `README.md`, `synthid_text/`) into the
-   Space repo's root.
-3. Commit and push. The Space installs `requirements.txt` and runs
-   `app.py` automatically.
-4. Optional: `google/gemma-3-270m-it` is a gated model. To enable it, accept
-   its license on the Hugging Face Hub and add an `HF_TOKEN` secret (with
-   read access) in the Space's settings.
+- **Paper**: Dathathri, S. et al. "Scalable watermarking for identifying
+  large language model outputs." *Nature* 634, 818–823 (2024).
+  https://doi.org/10.1038/s41586-024-08025-4
+- **Original code**: [google-deepmind/synthid-text](https://github.com/google-deepmind/synthid-text)
+- **This fork**: [Mahn00rMalik/synthid-text](https://github.com/Mahn00rMalik/synthid-text)
+- This Space's app code was generated with AI assistance (Claude).
 
-Runs on CPU; a GPU Space will be faster but isn't required for the default
-GPT-2/DistilGPT-2 models.
+

@@ -3,3 +3,4 @@ torch>=2.5
 numpy>=2.0
 scipy
 immutabledict>=4.2
+spaces

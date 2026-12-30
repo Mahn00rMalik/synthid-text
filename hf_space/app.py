@@ -12,6 +12,7 @@ background.
 import os
 import threading
 
+import spaces
 import gradio as gr
 import torch
 import transformers
@@ -374,6 +375,7 @@ def _rerender_pipeline_dual(threshold, cache):
   )
 
 
+@spaces.GPU(duration=120)
 def generate_and_detect(
     prompt,
     model_name,
@@ -475,6 +477,7 @@ def generate_and_detect(
   )
 
 
+@spaces.GPU(duration=120)
 def generate_speculative(
     prompt,
     target_name,
