@@ -21,7 +21,7 @@ This fork adds two things not in the upstream repository:
     deploy it as a Hugging Face Space (see [`hf_space/README.md`](hf_space/README.md)).
 
 Both the explainer website and the Gradio playground's code were generated
-with AI assistance (Claude), based on the [Nature paper][nature-paper], this
+with Claude, based on the [Nature paper][nature-paper], this
 repository's implementation, and `docs/tournament.md`.
 
 ## Installation and usage
