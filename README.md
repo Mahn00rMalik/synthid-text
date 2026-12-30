@@ -7,6 +7,23 @@ is [distributed on PyPI][synthid-pypi] for easy installation in the
 [Python Notebook example][synthid-colab], which demonstrates how to apply these
 tools with the [Gemma][gemma] and [GPT-2][gpt2] models.
 
+## Extras in this fork
+
+This fork adds two things not in the upstream repository:
+
+*   **An interactive explainer** of the paper, in [`docs/index.html`](docs/index.html),
+    published via GitHub Pages at
+    <https://mahn00rmalik.github.io/synthid-text/>.
+*   **A Gradio playground**, in [`hf_space/`](hf_space/), for experimenting with
+    the watermarking and detection parameters interactively and for
+    understanding dual-key speculative decoding. Run it locally with
+    `pip install -r hf_space/requirements.txt && python hf_space/app.py`, or
+    deploy it as a Hugging Face Space (see [`hf_space/README.md`](hf_space/README.md)).
+
+Both the explainer website and the Gradio playground's code were generated
+with AI assistance (Claude), based on the [Nature paper][nature-paper], this
+repository's implementation, and `docs/tournament.md`.
+
 ## Installation and usage
 
 The [Colab Notebook][synthid-colab] is self-contained reference implementation
