@@ -1,350 +1,66 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SynthID-Text explained simply</title>
-<meta name="description" content="An interactive, plain-language explainer of the 2024 Nature paper on SynthID-Text, Google DeepMind's watermark for AI-written text. Play a fruit knockout tournament that picks the next word, change a secret key, run thousands of simulated picks, step through a diagram of the whole watermark flow, and test a small detector.">
+<title>SynthID-Text, explained and tested</title>
+<meta name="description" content="A small hub of pages about SynthID-Text, Google DeepMind's watermark for AI-written text: an interactive plain-language explainer, a blog post reproducing two robustness attacks from the paper's supplement, and a live Gradio playground on Hugging Face Spaces.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;800&family=Figtree:wght@400;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1f0a1a);--ink:light-dark(#33102b,#fbeef5);--soft:light-dark(#6d4a64,#c9a9bf);--line:light-dark(#e6d6e1,#4d2a44);--tint:light-dark(#fff3cf,#3a1930);--pink:light-dark(#c9155a,#ff7aa8);--mango:#ffc629;--plum:#33102b}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;line-height:1.05;margin:0;text-wrap:balance}h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}h2{font-size:clamp(30px,4.2vw,42px);font-weight:800}h3{font-size:21px;line-height:1.2}
-p{margin:.7em 0;max-width:66ch}small,.note{font-size:14px;line-height:1.45;color:var(--soft)}
-.band{padding:clamp(40px,6vw,76px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
-.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,64px);align-items:center}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-button,input,select{font:600 16px/1.2 Figtree,system-ui,sans-serif;min-height:44px;border-radius:8px}
-button{border:2px solid var(--ink);background:transparent;color:var(--ink);padding:8px 16px;cursor:pointer}button.go,button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-input[type=text]{border:2px solid var(--ink);background:var(--bg);color:var(--ink);padding:8px 12px;width:100%}input[type=range]{width:100%;accent-color:var(--pink);min-height:44px;margin:0}
-:focus-visible{outline:3px solid var(--pink);outline-offset:3px}label{font-weight:600}
-.fr{width:26px;height:26px;flex:none}
-@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif}
+h1,h2{font-family:Gabarito,Figtree,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5.5vw,50px);font-weight:800}
+h2{font-size:21px;font-weight:700}
+p{margin:.6em 0;max-width:64ch}
+a{color:inherit}
+.band{padding:clamp(40px,6vw,76px) max(5vw,16px)}
+.in{max-width:1000px;margin:auto}
+#hero{background:var(--mango);color:var(--plum)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
+@media(max-width:820px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{display:flex;flex-direction:column;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:24px;text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px light-dark(#0000001a,#00000055)}
+.card .kicker{font-size:13px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--pink);margin-bottom:8px}
+.card p{color:var(--soft);font-size:15px;margin:10px 0 0;max-width:none}
+.card .go{margin-top:auto;padding-top:16px;font-weight:700;color:var(--pink)}
+.ext{background:var(--tint)}
+footer{padding:28px max(5vw,16px);color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--pink)}
 </style></head><body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="mango" viewBox="0 0 40 40"><path d="M24 6C35 8 39 19 34 28 29 37 15 38 8 31 1 24 6 15 13 11 17 8 19 5 24 6Z" fill="#f59a1b"/><path d="M24 6C35 8 39 19 34 28 31 33 26 36 20 36 30 28 31 15 24 6Z" fill="#e2502c"/><path d="M12 17c-3 3-3 6-2 9" stroke="#ffe08a" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M23 7c1-4 5-6 10-5-1 4-5 7-10 5Z" fill="#3e7a36"/></symbol>
-<symbol id="lychee" viewBox="0 0 40 40"><circle cx="20" cy="22" r="15" fill="#d61f63"/><path d="M20 7a15 15 0 0 1 4 29.500C31 28 30 14 20 7Z" fill="#a3104a"/><g fill="#ff86ae"><circle cx="13" cy="16" r="2"/><circle cx="20" cy="14" r="1.700"/><circle cx="10" cy="23" r="1.700"/><circle cx="17" cy="21" r="2"/><circle cx="15" cy="29" r="1.700"/><circle cx="23" cy="26" r="1.700"/></g><path d="M20 8V3" stroke="#6b4423" stroke-width="3" stroke-linecap="round"/></symbol>
-<symbol id="papaya" viewBox="0 0 40 40"><path d="M20 2c5 0 6 6 9 12 6 12 1 24-9 24S5 26 11 14c3-6 4-12 9-12Z" fill="#e8a020"/><path d="M20 6c3 0 4 5 7 10 5 11 0 19-7 19S8 27 13 16c3-5 4-10 7-10Z" fill="#ff7a3d"/><path d="M20 15c4 4 5 15 0 16-5-1-4-12 0-16Z" fill="#ffd08a"/><g fill="#33102b"><circle cx="20" cy="20" r="1.600"/><circle cx="18.500" cy="24" r="1.600"/><circle cx="21.500" cy="25" r="1.600"/><circle cx="20" cy="28.500" r="1.600"/></g></symbol>
-<symbol id="durian" viewBox="0 0 40 40"><path d="M20 4l3 4 5-2 1 5 5 1-1 5 4 4-4 4 1 5-5 1-2 5-5-1-2 3-3-3-5 1-1-5-5-1 1-5-4-4 4-4-1-5 5-1 1-5 5 2Z" fill="#6f9a2f"/><path d="M23 8l5-2 1 5 5 1-1 5 4 4-4 4 1 5-5 1-2 5-5-1C30 27 29 15 23 8Z" fill="#4d7420"/><path d="M12 17l2-4 2 4ZM18 23l2-4 2 4ZM11 27l2-4 2 4ZM19 32l2-4 2 4Z" fill="#cfe07d"/><path d="M20 6V1" stroke="#6b4423" stroke-width="3" stroke-linecap="round"/></symbol>
-</defs></svg>
 
-<style>
-#hero{background:var(--mango);color:var(--plum);--ink:#33102b;--bg:#fff;--soft:#5a3000;--pink:#b00f4d;color-scheme:light}
-#hero .top{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:12px 48px;align-items:end;margin-bottom:26px}
-.say{font:600 clamp(20px,2.6vw,27px)/1.3 Gabarito,sans-serif;margin:0 0 14px;max-width:none}.say b{display:inline-block;min-width:4.500em;border-bottom:4px solid var(--plum);text-align:center}
-.br{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,3vw,40px)}
-.br h3{font-size:16px;text-align:center;grid-row:1}
-.col{display:flex;flex-direction:column;justify-content:space-around;gap:10px;min-height:404px}
-.pair{border-radius:10px;overflow:hidden;background:#fff;border:2px solid var(--plum)}
-.c{display:flex;align-items:center;gap:7px;padding:5px 0 5px 9px;height:41px;font-weight:600;transition:opacity .25s,background .25s}.c+.c{border-top:1px solid #d9c3a0}.c span{flex:1}.c i{font:700 17px/41px Figtree,sans-serif;width:34px;text-align:center;align-self:stretch;margin-block:-5px;background:#f4e2ee}.c i.one{background:#d61f63;color:#fff}
-.c.lose{opacity:.42}.c.win{background:#ffe9a6}.empty{border:2px dashed #a86f00;border-radius:10px;height:86px}.out{text-align:center;font:800 24px/1.1 Gabarito,sans-serif}.out svg{width:min(120px,100%);height:auto;display:block;margin:0 auto 6px}.out.empty{height:120px}
-#told{min-height:3.200em;margin:16px 0 12px;font-weight:600;max-width:80ch}
-@media(max-width:820px){#hero .top{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.br{gap:6px}.br h3{font-size:14px}.c{padding-left:5px;font-size:14px;gap:3px}.c .fr{display:none}.c i{width:22px}.out{font-size:18px}}
-</style>
 <header class="band" id="hero"><div class="in">
-<div class="top"><h1>How to hide a signature in AI writing</h1><p style="margin:0">Google DeepMind’s SynthID-Text marks AI text without adding anything you can see. Each word is picked by a small knockout tournament with secret scores. Play one below.</p></div>
-<p class="say">“My favourite tropical fruit is <b id="blank">&nbsp;</b>”</p>
-<div class="br" id="bracket"></div>
-<p id="told" aria-live="polite"></p>
-<div class="row"><button class="go" id="next">Play round 2</button><button id="fresh">Start a new tournament</button></div>
+<h1>SynthID-Text, explained and tested</h1>
+<p style="max-width:62ch;font-size:19px">Google DeepMind's watermark for AI-written text, from the 2024 <i>Nature</i> paper. Play with how it works, try breaking it, and run it yourself.</p>
 </div></header>
 
 <section class="band"><div class="in">
-<h2>The problem: AI text looks like human text</h2>
-<p>Teachers, editors and websites often want to know whether a chatbot wrote something. There are three broad ways to find out.</p>
-<style>.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:26px;border-top:3px solid var(--ink)}.ways div{padding:18px 24px 4px 0}.ways div+div{padding-left:24px;border-left:1px solid var(--line)}.ways div:last-child{background:var(--tint);padding-right:24px;padding-bottom:12px}.ways p{margin:.5em 0}@media(max-width:700px){.ways{grid-template-columns:minmax(0,1fr)}.ways div,.ways div+div{padding:16px 0;border-left:0;border-bottom:1px solid var(--line)}.ways div:last-child{padding:16px}}</style>
-<div class="ways"><div><h3>Keep a copy of everything</h3><p>Store every AI answer and search it later. This needs huge storage, and it means keeping people’s private chats.</p></div>
-<div><h3>Guess from the style</h3><p>Train a classifier to spot “AI-sounding” text. Results are inconsistent, and it can wrongly accuse some groups more often, such as non-native speakers.</p></div>
-<div><h3>Mark it while writing</h3><p>Leave a hidden pattern as the text is produced. This is watermarking, and it is what the paper does.</p></div></div>
-</div></section>
+<div class="cards">
 
-<style>#pick{background:var(--tint)}.bars{display:grid;gap:12px}.b{display:grid;grid-template-columns:112px minmax(0,1fr) 52px;gap:10px;align-items:center;font-weight:600}.b>span:first-child{display:flex;gap:8px;align-items:center}.t{position:relative;height:30px;background:light-dark(#0000000f,#ffffff14)}.t i{display:block;height:100%;background:var(--pink);transition:width .3s}.t u{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--ink)}.b>span:last-child{text-align:right;font-variant-numeric:tabular-nums}</style>
-<section class="band" id="pick"><div class="in two">
-<div><h2>First, how a chatbot picks a word</h2>
-<p>A language model writes one word at a time. (Strictly, one “token”, which can be a piece of a word.) For each spot it gives every possible word a probability, then draws one at random, like a weighted lottery.</p>
-<p>For our sentence, the paper’s example gives mango 50%, lychee 30%, papaya 15% and durian 5%. Any of these words makes a good sentence, so the AI has a choice. The watermark hides in which word it chooses.</p>
-<div class="row"><button class="go" id="d1">Draw one word</button><button id="d100">Draw 100</button><button id="d0">Clear</button></div></div>
-<div><div class="bars" id="lot"></div><p class="note" id="lotn" aria-live="polite"></p></div>
-</div></section>
+<a class="card" href="explainer.html">
+<span class="kicker">Start here</span>
+<h2>Interactive explainer</h2>
+<p>Play a fruit knockout tournament that picks the next word, change the secret key, run thousands of simulated picks, and step through a diagram of the whole watermark-and-detect flow.</p>
+<span class="go">Open the explainer &rarr;</span>
+</a>
 
-<style>.sc{width:100%;border-collapse:collapse;font-weight:600}.sc th{font-weight:600;font-size:15px;text-align:center;padding:8px 4px}.sc td{padding:5px 4px;border-top:1px solid var(--line)}.sc td:first-child>span{display:flex;align-items:center;gap:8px}.sc button{display:block;margin:auto;width:100%;max-width:74px;padding:0;text-align:center;background:light-dark(#f4e2ee,#472039);color:var(--ink);border:0;border-radius:6px;font-size:19px}.sc button.one{background:#d61f63;color:#fff}.sc button[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}
-#work{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 48px}#work li{border-top:3px solid var(--ink);padding-top:12px}#work h4{font:600 19px/1.2 Gabarito,Figtree,sans-serif;margin:0}#work p{margin:.4em 0 .7em}.m{background:var(--tint);padding:10px 14px;border-radius:6px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.m b{color:var(--pink)}
-.nl{position:relative;display:grid;grid-template-columns:1fr 1fr;margin-top:14px;font-weight:700;text-align:center;line-height:32px}.nl i{font-style:normal;background:light-dark(#f4e2ee,#472039)}.nl i+i{background:#d61f63;color:#fff}.nl u{position:absolute;top:-6px;bottom:-6px;width:4px;margin-left:-2px;background:var(--ink);outline:2px solid var(--bg)}@media(max-width:700px){#work{grid-template-columns:minmax(0,1fr)}}.f{display:grid;gap:6px;margin:14px 0}</style>
-<section class="band"><div class="in two">
-<div><h2>Next, a secret scorecard</h2>
-<p>The company holds a secret key. The key and the <strong>last four words</strong> go through a hash function, a scrambler that always turns the same input into the same random-looking output.</p>
-<p>The result is a scorecard. Each word gets a secret score, 0 or 1, for each round of the tournament. It works like a coin flip that always lands the same way for the same input.</p><p>Change one letter below and the scorecard is replaced. Type the original back and it returns exactly. That repeatability lets a detector rebuild it later.</p>
-<div class="f"><label for="key">Secret key</label><input type="text" id="key" value="mango-42" autocomplete="off" spellcheck="false" maxlength="40"></div>
-<div class="f"><label for="ctx">Text so far</label><input type="text" id="ctx" value="my favourite tropical fruit is" autocomplete="off" spellcheck="false" maxlength="120"></div></div>
-<div><table class="sc"><thead><tr><th style="text-align:left">Word</th><th>Round 1</th><th>Round 2</th><th>Round 3</th></tr></thead><tbody id="card"></tbody></table><p class="note" id="used"></p><p class="note">Tap any score to see how it was calculated.</p></div>
+<a class="card" href="robustness-attacks.html">
+<span class="kicker">Blog post</span>
+<h2>How robust is it?</h2>
+<p>We explain and reproduce the two attacks from the paper's Supplementary Appendix C.6 &mdash; random word deletion and LLM paraphrasing &mdash; and report how much each one weakens detection.</p>
+<span class="go">Read the results &rarr;</span>
+</a>
+
+<a class="card ext" href="https://huggingface.co/spaces/MahnoorMalik/synth-id-text" target="_blank" rel="noopener">
+<span class="kicker">Live app &middot; opens on Hugging Face</span>
+<h2>Try the Gradio playground</h2>
+<p>Generate and detect watermarked text yourself, explore dual-key speculative decoding, and run the robustness attacks interactively with your own prompts and settings.</p>
+<span class="go">Open on Hugging Face Spaces &rarr;</span>
+</a>
+
 </div>
-<div class="in" style="margin-top:44px"><h3 id="wt" style="font-size:26px"></h3><ol id="work"></ol><p class="note" style="margin-top:20px">These steps follow Definition 4 in the paper’s Methods section, with its context of 4 tokens and equal chances of 0 and 1. To stay readable, this page treats whole words as tokens, uses a simple 32-bit hash and plays 3 rounds. The paper’s experiments generally use 30.</p></div></section>
-
-<style>#fair{background:var(--mango);color:var(--plum);--ink:#33102b;--bg:#fff;--soft:#5a3000;--pink:#b00f4d;color-scheme:light}</style>
-<section class="band" id="fair"><div class="in two">
-<div><h2>Then the tournament, which stays fair</h2>
-<p>The model draws a crowd of candidates from its own lottery, so likely words enter more often. They meet in pairs, the higher score wins, and ties are settled by a coin flip. The champion is the next word.</p>
-<p>Any single scorecard favours some words. But scorecards change constantly, so with <strong>two words per match</strong> the favours cancel out and the original probabilities survive. The paper proves this. With more words per match the mark is stronger, but the probabilities bend.</p>
-<div class="row" role="group" aria-label="Words per match"><button id="n2" aria-pressed="true">2 per match</button><button id="n4" aria-pressed="false">4 per match</button></div>
-<div class="row" style="margin-top:10px"><button class="go" id="run">Run 5,000 tournaments</button></div></div>
-<div><div class="bars" id="fb"></div><p id="fn" aria-live="polite" style="font-weight:600"></p><p class="note">Bars show how often each word won, with a new scorecard every time. The dark line is the model’s own probability.</p></div>
 </div></section>
 
-<style>
-#det{background:#33102b;color:#fbeef5;--ink:#fbeef5;--bg:#33102b;--soft:#d9bcd0;--line:#6a4460;--pink:#ff7aa8;color-scheme:dark}
-#text{font-size:18px;line-height:2.050;margin:18px 0;max-width:none}#text>*{font:inherit;line-height:1.300;min-height:0;border:0;border-radius:5px;padding:4px 5px;color:#fff;background:var(--h,transparent);display:inline-block}#text button{text-decoration:underline dotted 2px;text-underline-offset:4px;cursor:pointer}#text .off{opacity:.3}
-.dg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);margin-top:20px}@media(max-width:820px){.dg{grid-template-columns:minmax(0,1fr)}}
-#verdict{font:800 clamp(28px,4vw,38px)/1.1 Gabarito,sans-serif;margin:0}
-.g{position:relative;height:34px;background:#ffffff1c;margin:44px 0 40px}.g i{position:absolute;inset:0 auto 0 0;background:#d61f63;transition:width .25s}.g u{position:absolute;top:-8px;bottom:-8px;width:3px;background:var(--mango);transition:left .25s}.g span{position:absolute;top:-34px;transform:translateX(-50%);white-space:nowrap;font-size:14px;color:var(--mango);transition:left .25s}.g em{position:absolute;top:44px;font-style:normal;font-size:13px;color:var(--soft)}
-#calc{margin:16px 0;font-variant-numeric:tabular-nums}#calc div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:2px 12px;padding:9px 0;border-top:1px solid var(--line)}#calc div:last-child{border-bottom:1px solid var(--line)}#calc span{color:var(--soft)}#calc b{color:var(--mango)}#calc small{grid-column:2;font-size:14px}
-.key3{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}.key3 span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:3px;background:var(--h);margin-right:6px;vertical-align:-2px;border:1px solid #ffffff55}
-#det button.go,#det .row button[aria-pressed=true]{background:var(--mango);border-color:var(--mango);color:#33102b}
-</style>
-<section class="band" id="det"><div class="in">
-<h2>Be the detector</h2>
-<p>The detector needs only the text and the secret key. It does not need the AI model. It rebuilds each word’s scorecard and averages the scores. Ordinary text lands near 0.50 because its scores are coin flips. Watermarked text lands higher, because high scorers kept winning.</p><p class="note">This plain average is the simplest scoring method in the paper. Its main experiments use a trained Bayesian scorer instead, which learns from examples of marked and unmarked text and detects better.</p>
-<div class="dg"><div>
-<div class="row" role="group" aria-label="Kind of passage"><button id="open" aria-pressed="true">Travel story</button><button id="fixed" aria-pressed="false">Predictable list</button></div>
-<div id="text"></div>
-<div class="key3"><span style="--h:#d61f63">scores 1, 1, 1</span><span style="--h:#d61f63a0">two 1s</span><span style="--h:#d61f6350">one 1</span><span style="--h:transparent">none</span></div>
-<p class="note">Sample text by a toy writer, not a real AI model. Underlined words have alternatives: tap one to swap it.</p>
-</div><div>
-<p id="verdict" aria-live="polite"></p><div id="calc"></div><p id="why" style="min-height:4.700em"></p>
-<div class="g"><i id="gi"></i><u id="gu"></u><span id="gs"></span><em style="left:0">0.30</em><em style="left:40%;transform:translateX(-50%)">0.50 coin flips</em><em style="right:0">0.80</em></div>
-<div class="row"><button id="wm" aria-pressed="true">Write with watermark</button><button id="nowm" aria-pressed="false">Write without</button><button id="swap" aria-pressed="false">Reword 8 words</button></div>
-<div class="f" style="margin-top:18px"><label for="len">Words read: <span id="ln"></span></label><input type="range" id="len" min="10" max="110" step="5" value="110"></div>
-<div class="row" role="group" aria-label="Key used by the detector"><button id="kr" aria-pressed="true">Right key</button><button id="kw" aria-pressed="false">Wrong key</button></div>
-</div></div>
-<style>.try{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:36px;border-top:1px solid var(--line);padding-top:22px}.try p{margin:.4em 0}@media(max-width:700px){.try{grid-template-columns:minmax(0,1fr);gap:16px}}</style>
-<div class="try"><div><h3>Shorten the text</h3><p>With fewer words, luck plays a bigger part, so the line for “watermarked” moves further right.</p></div><div><h3>Reword it</h3><p>Swapping one word also changes the scorecards of the next four, because each depends on the four words before it.</p></div><div><h3>Try the predictable list</h3><p>After “Monday Tuesday” there is only one good next word. With no choice, the tournament has nothing to influence.</p></div></div>
-</div></section>
+<footer><div class="in">
+<p>Based on Dathathri, See, Ghaisas et al., &ldquo;Scalable watermarking for identifying large language model outputs&rdquo;, <i>Nature</i> 634, 818&ndash;823 (2024). <a href="https://doi.org/10.1038/s41586-024-08025-4">Read the open-access paper</a>. Source code and this site: <a href="https://github.com/Mahn00rMalik/synthid-text">github.com/Mahn00rMalik/synthid-text</a> (a fork of <a href="https://github.com/google-deepmind/synthid-text">google-deepmind/synthid-text</a>).</p>
+</div></footer>
 
-<style>
-#flow{background:var(--mango);color:var(--plum);--ink:#33102b;--bg:#fff;--soft:#5a3000;--pink:#b00f4d;color-scheme:light}
-.dock{margin-top:20px}
-#map{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) clamp(84px,12vw,150px);gap:36px clamp(16px,2.3vw,26px);padding:22px 0 0 34px}
-#map>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.n{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:9px;text-align:left;background:#fff;color:var(--plum);border:2px solid var(--plum);border-radius:10px;padding:11px;font:600 14px/1.3 Figtree,system-ui,sans-serif;min-height:158px}
-.n>strong{font:600 16px/1.15 Gabarito,Figtree,sans-serif}.n.on{background:var(--plum);color:#fff;box-shadow:0 0 0 4px #fff}.n.off>span{opacity:.6}
-#fk{grid-area:1/4/4/5;background:#d61f63;color:#fff;justify-content:center;text-align:center}#fk.on{box-shadow:0 0 0 4px #fff}#fk code{font:700 19px/1.2 Figtree,sans-serif}
-#f1{grid-area:1/1}#f2{grid-area:1/2}#f3{grid-area:1/3}#f4{grid-area:2/1/3/4}#f5{grid-area:3/1}#f6{grid-area:3/2}#f7{grid-area:3/3}#f8{grid-area:4/3/5/5}#f9{grid-area:4/1/5/3}
-.wi{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.wi h3{font-size:17px;margin-right:4px}.wi button{font-size:14px;padding:6px 12px}
-.ob{display:grid;grid-template-columns:13px minmax(0,1fr);gap:3px 7px;font-size:13px;align-items:center}.ob i{height:13px;border-radius:3px;outline:1px solid #fff;background:var(--o)}
-.oc{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,17px);gap:4px;font-size:13px;align-items:center}.oc i,.cells i{background:#ecd3e2}.oc i{height:17px;border-radius:3px;font:700 12px/17px Figtree,sans-serif;text-align:center}.oc i.one{background:#d61f63;color:#fff}.oc b{text-align:center;font-size:13px}
-.n.on .oc i,.n.on .cells i{background:#7c5a73}.n.on .oc i.one{background:#ff8fb3;color:#33102b}
-.tn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(7px,1.6vw,26px)}.rd{display:flex;flex-direction:column;gap:7px}.rd b{font-size:14px}.ps{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:8px}
-.pr{display:block;font-size:13px;line-height:26px}.pr u{display:grid;grid-template-columns:6px minmax(0,1fr) 20px;gap:5px;text-decoration:none;background:#fff;color:#33102b;border:1px solid #b793aa}.pr u+u{border-top:0}.pr u::before{content:"";background:var(--o)}.pr u i{font-style:normal;font-weight:700;text-align:center;background:#ecd3e2}.pr u i.one{background:#d61f63;color:#fff}.pr u.up{background:#ffe9a6;font-weight:700}.pr u.dn{color:#7d6576}.pr em{font-style:normal;line-height:1.3;display:block;margin-top:2px}
-.pr.w u{grid-template-columns:7px minmax(0,1fr);font-size:15px;line-height:36px}
-.cells{display:flex;flex-wrap:wrap;gap:2px}.cells i{width:7px;height:7px}.cells i.s1{background:#e79abb!important}.cells i.s2{background:#dc5a8b!important}.cells i.s3{background:#b00f4d!important}.n.on .cells i.s3{background:#ff2f7c!important}.cells i.ed{background:#e07b00!important}
-.hug{font:800 26px/1.1 Gabarito,sans-serif;overflow-wrap:anywhere}#f5 .hug{font-size:19px}#f9 .hug{font-size:25px}
-.ml{position:relative;display:block;height:16px;background:#ecd3e2;margin-top:4px}.ml i{position:absolute;inset:0 auto 0 0;background:#d61f63}.ml u{position:absolute;top:-5px;bottom:-5px;width:3px;background:#33102b}.n.on .ml u{background:var(--mango)}
-#loop{position:absolute;left:0;top:270px;writing-mode:vertical-rl;transform:rotate(180deg);background:var(--mango);padding:10px 0;line-height:24px;font-weight:600;font-size:14px;white-space:nowrap;z-index:1}
-#tell{min-height:138px;padding-top:18px}#tell p{max-width:85ch;margin:.4em 0}.sm{display:none!important}#tell h3{font-size:24px}
-.ln{fill:none;stroke:#8a5a00;stroke-width:2.5}.ln.hot{stroke:var(--plum);stroke-width:4;stroke-dasharray:9 7;animation:run .7s linear infinite}.ln.no{stroke-dasharray:3 5;opacity:.55}@keyframes run{to{stroke-dashoffset:-16}}
-@media(max-width:700px){#map{grid-template-columns:minmax(0,1fr) 72px;gap:30px 20px;padding:20px 0 0 22px}.tn{grid-template-columns:minmax(0,1fr)}.ps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.pr u{grid-template-columns:4px minmax(0,1fr) 15px;gap:3px}.n{min-height:0}#f1{grid-area:1/1}#f2{grid-area:2/1}#f3{grid-area:3/1}#f4{grid-area:4/1}#f5{grid-area:5/1}#f6{grid-area:6/1}#f7{grid-area:7/1}#f8{grid-area:8/1}#f9{grid-area:9/1}#fk{grid-area:3/2/8/3;padding:14px 4px;justify-content:flex-start}#fk code{font-size:14px}#loop{display:none}.sm{display:block!important}.dock{position:sticky;top:0;z-index:3;background:var(--mango);margin:12px -4px 0;padding:10px 4px;border-bottom:3px solid var(--plum)}#tell{min-height:178px;padding-top:10px;font-size:15px;line-height:1.45}#tell h3{font-size:19px}.dock button{padding:8px 12px}.n{scroll-margin-top:270px}.cells i{width:9px;height:9px}}
-</style>
-<section class="band" id="flow"><div class="in">
-<h2>The whole journey in one picture</h2>
-<p>Follow one text from the AI model to the verdict. Step through it, or tap any box. The three switches change the text or the detector, and the whole diagram updates.</p>
-<div class="dock"><div class="row"><button class="go" id="fn1">Next step</button><button id="fb1">Back</button><button id="fp">Play all</button></div><div id="tell" aria-live="polite"></div></div>
-<div class="wi" role="group" aria-label="What if"><h3>What if…</h3><button id="w1" aria-pressed="false">the AI adds no watermark?</button><button id="w2" aria-pressed="false">someone rewords 20 words?</button><button id="w3" aria-pressed="false">the detector has a wrong key?</button><button class="go" id="fw" style="text-align:center">Write a new text</button></div>
-<div id="map"><svg id="wires" aria-hidden="true"></svg><span id="loop">repeat for every word</span>
-<button class="n" id="f1"></button><button class="n" id="f2"></button><button class="n" id="f3"></button><button class="n" id="f4"></button><button class="n" id="f5"></button>
-<button class="n" id="fk"></button><button class="n" id="f6"></button><button class="n" id="f7"></button><button class="n" id="f8"></button><button class="n" id="f9"></button></div>
-<p class="note" style="margin-top:22px">The text comes from this page’s toy writer: 110 words, 3 rounds. Every score, average and verdict shown is calculated live.</p>
-</div></section>
-
-<style>#fig{width:100%;height:320px;display:block}#fig text{font:600 14px Figtree,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round;fill:var(--ink)}#fig .s{fill:var(--soft);font-weight:400}#fl{font:800 clamp(24px,3vw,32px)/1.15 Gabarito,sans-serif;margin:0 0 8px}</style>
-<section class="band"><div class="in">
-<h2>Does it work? Better with longer text</h2>
-<div class="two" style="margin-top:22px"><div><p id="fl" aria-live="polite"></p><p>The bar was set so that only 1 in 100 human-written texts is flagged by mistake. The rival, Gumbel sampling, was the best earlier method that also keeps quality intact.</p>
-<div class="f"><label for="tok">Length of text: <span id="tl"></span> tokens</label><input type="range" id="tok" min="0" max="4" step="1" value="2"></div>
-<p class="note">Values read by eye from the paper’s Figure 3a, so they are approximate. Model: Gemma 7B-IT, temperature 0.7. When unsure, the detector can also decline to answer, which keeps errors low.</p></div>
-<svg id="fig" role="img" aria-label="Line chart: share of watermarked texts caught rises with length, from about 22 to 87 percent for SynthID-Text and about 18 to 74 percent for Gumbel sampling"></svg></div>
-</div></section>
-
-<style>#qual{background:var(--tint)}.big{font:800 clamp(38px,6vw,60px)/1 Gabarito,sans-serif;display:block;margin-bottom:8px}.st{display:flex;height:36px;margin-top:5px;font:700 14px/36px Figtree,sans-serif}.st i{font-style:normal;text-align:center;overflow:hidden}.st i:nth-child(1){background:#d61f63;color:#fff}.st i:nth-child(2){background:light-dark(#e9d3a0,#5d3a52)}.st i:nth-child(3){background:var(--ink);color:var(--bg)}.hd{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:600;margin-bottom:12px}.q{margin-bottom:13px;font-weight:600}</style>
-<section class="band" id="qual"><div class="in">
-<h2>Does it hurt quality? People saw no real difference</h2>
-<div class="two" style="margin-top:26px;align-items:start"><div>
-<p style="margin-top:0"><span class="big">~20 million</span>real Gemini answers were compared, some watermarked and some not. Thumbs-up rates differed by 0.01% and thumbs-down rates by 0.02%. Neither difference was statistically significant.</p>
-<p style="margin-top:28px"><span class="big">+0.57%</span>extra writing time per token on Gemma 7B-IT, from 15.527 to 15.615 milliseconds. The rivals added a little less, 0.26% and 0.28%. The added work stays constant as models grow, so its share shrinks.</p>
-<p>The authors also made it work with speculative sampling, a common speed trick where a small model drafts words and the big model checks them.</p></div>
-<div><h3>Raters compared 3,000 pairs of answers</h3><div class="hd" style="margin-top:14px"><span>Preferred watermarked</span><span>Tie</span><span style="text-align:right">Preferred unmarked</span></div><div id="rate"></div><p class="note">Numbers are answer pairs, from the paper’s Extended Data Table 1. None of the five differences was statistically significant.</p></div></div>
-</div></section>
-
-<style>.lim{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 56px;margin-top:26px}.lim p{margin:.4em 0}@media(max-width:700px){.lim{grid-template-columns:minmax(0,1fr)}}</style>
-<section class="band"><div class="in">
-<h2>What it cannot do</h2>
-<div class="lim"><div><h3>Catch every AI</h3><p>It only finds text from systems that add the watermark. If another company does not take part, there is nothing to detect.</p></div>
-<div><h3>Control open models</h3><p>Anyone can run an open-source model on their own machine, so it is difficult to make sure the watermark is used.</p></div>
-<div><h3>Survive heavy rewriting</h3><p>Edits weaken the signal, for example when another AI paraphrases the text. But that usually changes the text a lot too.</p></div>
-<div><h3>Stop determined attackers</h3><p>People may try to steal the pattern, fake it on other text, or scrub it out. The authors call this ongoing research.</p></div></div>
-<p style="margin-top:28px">So a missing watermark does not prove a human wrote something. The authors present it as one tool to use alongside others. It already runs in Gemini, which they describe as, to their knowledge, the first large-scale use of this kind of watermark.</p>
-</div></section>
-
-<footer class="band" style="background:#33102b;color:#fbeef5;padding-block:36px"><div class="in"><p style="margin:0;max-width:90ch">Based on Dathathri, See, Ghaisas et al., “Scalable watermarking for identifying large language model outputs”, <i>Nature</i> 634, 818–823 (2024). <a style="color:#ffc629" href="https://doi.org/10.1038/s41586-024-08025-4">Read the open-access paper</a>. The article is licensed <a style="color:#ffc629" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; its example and data are simplified and redrawn here. This is an independent explainer, not made or endorsed by the authors.</p></div></footer>
-
-<script>
-{
-const $=i=>document.getElementById(i),F=['mango','lychee','papaya','durian'],P=[.5,.3,.15,.05];
-const ic=f=>`<svg class="fr" aria-hidden="true"><use href="#${f}"/></svg>`;
-const press=(on,off)=>{$(on).setAttribute('aria-pressed','true');$(off).setAttribute('aria-pressed','false')};
-// Seeded random numbers, used only so the first passage shown is always the same
-const seeded=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-// Toy 32-bit hash. The steps after it follow the paper's Methods section
-const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);h^=h>>>16;h=Math.imul(h,0x85ebca6b);h^=h>>>13;h=Math.imul(h,0xc2b2ae35);return(h^h>>>16)>>>0};
-// Random seed: hash of the last four words and the key (sliding window, H = 4)
-const seedOf=(key,ctx)=>hash(ctx+'|'+key);
-// Definition 4: hash (word, round, seed), divide by 2^32 to land between 0 and 1,
-// then apply the inverse Bernoulli(0.5) distribution: up to 0.5 gives 0, above 0.5 gives 1
-const wordHash=(sd,w,r)=>hash([w,r+1,sd].join('|'));
-const toScore=u=>u>.5?1:0;
-const g=(key,ctx,w,r)=>toScore(wordHash(seedOf(key,ctx),w,r)/2**32);
-const words=s=>s.toLowerCase().match(/[\p{L}\p{N}'’-]+/gu)||[];
-const draw=(p,rnd=Math.random)=>{let u=rnd(),i=0;while(i<p.length-1&&(u-=p[i])>=0)i++;return i};
-// Tournament sampling: n per match, 3 rounds. score(word index, round) gives 0 or 1
-const play=(p,score,n=2,rnd=Math.random)=>{let c=Array.from({length:n**3},()=>draw(p,rnd));for(let r=0;r<3;r++){const o=[];for(let i=0;i<c.length;i+=n){const m=c.slice(i,i+n),top=Math.max(...m.map(x=>score(x,r))),w=m.filter(x=>score(x,r)===top);o.push(w[Math.floor(rnd()*w.length)])}c=o}return c[0]};
-
-// 1. Bracket. Opens on the example in the paper's Figure 2
-let S={g:[[1,0,1],[0,1,0],[0,0,1],[1,0,0]],cols:[[3,0,1,0,2,1,0,0],[3,0,1,0]],win:[[0,1,1,0]]};
-const winners=()=>{const r=S.win.length,c=S.cols[r],w=[];for(let i=0;i<c.length;i+=2){const a=S.g[c[i]][r],b=S.g[c[i+1]][r];w.push(a===b?(Math.random()<.5?0:1):a>b?0:1)}S.win.push(w);S.cols.push(w.map((x,i)=>c[i*2+x]))};
-const bracket=()=>{const n=S.win.length;$('bracket').innerHTML=['Round 1','Round 2','Round 3','Next word'].map((h,r)=>{
- const c=S.cols[r];let b='';
- if(r===3)b=c?`<div class="out"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#${F[c[0]]}"/></svg>${F[c[0]]}</div>`:'<div class="out empty"></div>';
- else for(let i=0;i<[4,2,1][r];i++)b+=c?`<div class="pair">${[0,1].map(k=>{const f=c[i*2+k],w=S.win[r]?.[i];return`<div class="c ${w===undefined?'':w===k?'win':'lose'}">${ic(F[f])}<span>${F[f]}</span><i class="${S.g[f][r]?'one':''}">${S.g[f][r]}</i></div>`}).join('')}</div>`:'<div class="empty"></div>';
- return`<div><h3>${h}</h3><div class="col">${b}</div></div>`}).join('');
- const t=n?S.win[n-1].filter((_,i)=>{const c=S.cols[n-1];return S.g[c[i*2]][n-1]===S.g[c[i*2+1]][n-1]}).length:0,champ=S.cols[3]?.[0];
- $('blank').innerHTML=n===3?F[champ]:'&nbsp;';
- $('next').textContent=n<3?`Play round ${n+1}`:'Play another tournament';$('fresh').hidden=n===3;
- $('told').textContent=n===0?'Eight candidates drawn from the model’s own favourites, so repeats are normal. In each pair, the higher secret score wins.':n<3?`Round ${n} is done: a 1 beats a 0${t?`, and ${t} ${t===1?'tie was':'ties were'} settled by coin flip`:''}. The next round uses a fresh column of secret scores.`:`The AI writes “${F[champ]}”, whose secret scores are ${S.g[champ].join(', ')}. The sentence reads normally, but across many words the winners collect more 1s than chance would give. That surplus is the signature.`};
-const fresh=()=>{S={g:F.map(()=>[0,1,2].map(()=>Math.random()<.5?0:1)),cols:[Array.from({length:8},()=>draw(P))],win:[]};bracket()};
-$('next').onclick=()=>{if(S.win.length===3)fresh();else{winners();bracket()}};$('fresh').onclick=fresh;bracket();
-
-// 2. Lottery
-const bars=(el,v,mark)=>{$(el).innerHTML=F.map((f,i)=>`<div class="b"><span>${ic(f)}${f}</span><div class="t"><i style="width:${v[i]*100}%"></i>${mark?`<u style="left:${P[i]*100}%"></u>`:''}</div><span>${Math.round(v[i]*100)}%</span></div>`).join('')};
-let tally=[0,0,0,0],last='';
-const lot=()=>{const n=tally.reduce((a,b)=>a+b);bars('lot',n?tally.map(x=>x/n):P,n>0);$('lotn').textContent=n?`${last}The pink bars show your results so far (${n} ${n===1?'draw':'draws'}). The upright lines show the model’s real chances. ${n<300?'Draw more words and the bars will move towards the lines.':'With this many draws, the bars sit close to the lines.'}`:'The model’s probabilities, before any draws.'};
-const pick=k=>{let w;for(let i=0;i<k;i++)tally[w=draw(P)]++;last=k===1?`You drew ${F[w]}. `:'';lot()};
-$('d1').onclick=()=>pick(1);$('d100').onclick=()=>pick(100);$('d0').onclick=()=>{tally=[0,0,0,0];lot()};lot();
-
-// 3. Scorecard, with the working for one chosen cell
-let cell=[0,0];
-const esc=t=>t.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const card=()=>{const c=words($('ctx').value).slice(-4),k=$('key').value,x=c.join(' ');
- $('card').innerHTML=F.map((f,i)=>`<tr><td><span>${ic(f)}${f}</span></td>${[0,1,2].map(r=>{const v=g(k,x,f,r),on=cell[0]===i&&cell[1]===r;return`<td><button type="button" data-c="${i},${r}" aria-pressed="${on}" aria-label="${f}, round ${r+1}, score ${v}" class="${v?'one':''}">${v}</button></td>`}).join('')}</tr>`).join('');
- $('used').textContent=c.length?`Words used: ${c.join(', ')}. Anything earlier is ignored.`:'Type some text to use as context.';
- const f=F[cell[0]],r=cell[1],sd=seedOf(k,x),h=wordHash(sd,f,r),u=h/2**32,v=toScore(u),us=u.toFixed(4);
- $('wt').textContent=`The working for ${f}, round ${r+1}`;
- $('work').innerHTML=[
-  ['Make the random seed','Hash the last four words together with the secret key. Every word on this scorecard shares this seed.',`hash(“${esc(x)}”, “${esc(k)}”) = <b>${sd}</b>`],
-  ['Hash the word','Hash the word, the round number and the seed. Changing any of them gives an unrelated number.',`hash(“${f}”, ${r+1}, ${sd}) = <b>${h}</b>`],
-  ['Shrink it to between 0 and 1','Divide by 2³², which is 4294967296, the number of different values this hash can give.',`${h} ÷ 4294967296 = <b>${us}</b>`],
-  ['Turn it into 0 or 1','The lower half of the line becomes 0 and the upper half becomes 1, so each is equally likely.',`${us} is ${v?'above':'not above'} 0.5, so the score is <b>${v}</b>`]
- ].map(([a,b,m],i)=>`<li><h4>${a}</h4><p>${b}</p><div class="m">${m}</div>${i===3?`<div class="nl" aria-hidden="true"><i>0</i><i>1</i><u style="left:${u*100}%"></u></div>`:''}</li>`).join('')};
-$('card').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;cell=b.dataset.c.split(',').map(Number);card();$('card').querySelector('[aria-pressed=true]').focus()};
-$('key').oninput=$('ctx').oninput=card;card();
-
-// 4. Fairness
-let N=2;
-const run=()=>{const c=[0,0,0,0];let s=0;for(let i=0;i<5000;i++){const G=F.map(()=>[0,1,2].map(()=>Math.random()<.5?0:1)),w=play(P,(x,r)=>G[x][r],N);c[w]++;s+=(G[w][0]+G[w][1]+G[w][2])/3}
- bars('fb',c.map(x=>x/5000),true);$('fn').textContent=`Winning words scored ${(s/5000).toFixed(2)} on average, against 0.50 for unmarked text. `+(N===2?'The probabilities match, give or take chance.':'The signal is stronger, but rare words now win too often and the favourite too rarely.')};
-$('n2').onclick=()=>{N=2;press('n2','n4');run()};$('n4').onclick=()=>{N=4;press('n4','n2');run()};$('run').onclick=run;run();
-
-// 5. Detector. Every slot separated by | is a free choice
-const TXT={open:`Last summer|spring|winter|autumn my sister|cousin|brother|friend and I visited|explored|found|discovered a small|quiet|busy|lovely market|bazaar|village|harbour near the river|coast|station|border. The morning|air|weather|day felt|seemed|was|looked warm|fresh|calm|bright so we walked|wandered|strolled|moved slowly|happily|quietly|lazily between|past|around|among stalls|carts|tables|baskets loaded|filled|covered|stacked with ripe|sweet|fresh|golden mangoes|papayas|lychees|fruit. One old|kind|cheerful|friendly seller|farmer|trader|grower offered|gave|handed|passed us a thin|cold|juicy|thick slice|piece|wedge|cube and smiled|laughed|waited|nodded. It tasted|smelled|seemed|was better|sweeter|richer|nicer than anything we had bought|eaten|tried|tasted at home|school|work|university. We quickly|gladly|soon|immediately bought|chose|picked|ordered several|three|four|five more and rested|relaxed|settled|sat under|beside|near|behind a tall|large|shady|huge tree|wall|tower|arch to eat|talk|rest|chat. Later|Afterwards|Eventually|Finally the rain|wind|crowd|music started|arrived|came|returned but nobody minded|cared|moved|left. That simple|short|little|ordinary trip|visit|day|outing is still my favourite|happiest|clearest|fondest memory|story|moment|souvenir of the whole|entire year|season|holiday|journey. Next time|month|year|week we hope|plan|want|intend to go|return|travel|drive there with our parents|neighbours|classmates|children. Until then I always keep|save|store|treasure one faded|framed|little|tiny photo|picture|postcard|sketch on my desk|shelf|wall|phone and often look|glance|stare|smile at it every single morning|evening|night|weekend before breakfast|work|sleep|dinner.`,
-fixed:`The days of the week are Monday Tuesday Wednesday Thursday Friday Saturday Sunday. The months of the year are January February March April May June July August September October November December. Counting up we get `+(()=>{const o='one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' '),t='twenty thirty forty fifty sixty seventy eighty ninety'.split(' ');return[...o,...t.flatMap(x=>[x,...o.slice(0,9).map(y=>x+'-'+y)])].slice(0,82).join(' ')})()+'.'};
-const KEY='mango-42',slots={};for(const k in TXT)slots[k]=TXT[k].split(/\s+/).map(s=>{const e=/[.,]$/.test(s)?s.slice(-1):'';return{o:(e?s.slice(0,-1):s).split('|'),e}}).slice(0,110);
-let kind='open',ch=[],marked=true,edits=0,rw=false,good=true;
-const word=i=>slots[kind][i].o[ch[i]],ctxAt=i=>{const a=[];for(let j=Math.max(0,i-4);j<i;j++)a.push(word(j).toLowerCase());return a.join(' ')};
-const write=(m,rnd=Math.random)=>{marked=m;edits=0;rw=false;ch=[];slots[kind].forEach((s,i)=>{const p=s.o.map(()=>1/s.o.length),c=ctxAt(i);ch[i]=m?play(p,(x,r)=>g(KEY,c,s.o[x].toLowerCase(),r),2,rnd):draw(p,rnd)})};
-const X=v=>Math.max(0,Math.min(100,(v-.3)/.5*100));
-const show=()=>{const n=Math.min(+$('len').value,slots[kind].length),k=good?KEY:'papaya-7',cnt=[0,0,0,0];let s=0;
- $('text').innerHTML=slots[kind].map((q,i)=>{const c=ctxAt(i),v=[0,1,2].reduce((a,r)=>a+g(k,c,word(i).toLowerCase(),r),0);if(i<n){s+=v;cnt[v]++}const t=q.o.length>1?'button':'span';return`<${t} ${t==='button'?`type="button" data-i="${i}"`:''} class="${i<n?'':'off'}" style="--h:${i<n?['transparent','#d61f6350','#d61f63a0','#d61f63'][v]:'transparent'}">${word(i)}${q.e}</${t}>`}).join(' ');
- const sc=s/(3*n),th=.5+2.326*.5/Math.sqrt(3*n),yes=sc>=th;
- $('ln').textContent=n;$('gi').style.width=X(sc)+'%';$('gu').style.left=$('gs').style.left=X(th)+'%';$('gs').textContent=`line at ${th.toFixed(2)}`;
- $('calc').innerHTML=[['All scores',`${n} words × 3 rounds = <b>${3*n}</b>`],['Scores of 1',`${cnt[3]}×3 + ${cnt[2]}×2 + ${cnt[1]}×1 = <b>${s}</b>`,`${cnt[3]} words have three 1s, ${cnt[2]} have two, ${cnt[1]} have one and ${cnt[0]} have none`],['Average',`${s} ÷ ${3*n} = <b>${sc.toFixed(3)}</b>`],['Line to pass',`0.5 + 2.326 × 0.5 ÷ √${3*n} = <b>${th.toFixed(3)}</b>`,'set so that chance passes about 1 time in 100'],['Result',`${sc.toFixed(3)} is ${yes?'above':'below'} ${th.toFixed(3)}`]].map(([a,b,c])=>`<div><span>${a}</span><span style="color:inherit">${b}</span>${c?`<small>${c}</small>`:''}</div>`).join('');
- press(marked?'wm':'nowm',marked?'nowm':'wm');$('swap').setAttribute('aria-pressed',String(rw));$('swap').textContent=rw?'Reword 8 more words':'Reword 8 words';
- $('verdict').textContent=yes?'Watermark found':'No watermark found';
- $('why').textContent=`Average score ${sc.toFixed(2)}. `+(yes&&good&&marked?(edits?'Enough of the signature has survived the rewording.':'Coin flips alone would pass the line about 1 time in 100.'):yes?'This is a false alarm: chance passes the line about 1 time in 100.':!good?'With the wrong key the scorecards are wrong, so the scores look random.':!marked?'Correct: this text was written without the tournament.':kind==='fixed'?'The tournament did run, but each spot had only one possible word, so it left no trace.':edits?'The rewording has washed out too much of the signature.':'This text is watermarked, but there is too little evidence to say so.')};
-const alt=i=>{const l=slots[kind][i].o.length;ch[i]=(ch[i]+1+Math.floor(Math.random()*(l-1)))%l};
-$('text').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;alt(+b.dataset.i);edits++;show();$('text').querySelector(`[data-i="${b.dataset.i}"]`).focus()};
-$('wm').onclick=()=>{write(true);show()};$('nowm').onclick=()=>{write(false);show()};
-$('swap').onclick=()=>{const f=slots[kind].map((s,i)=>s.o.length>1?i:-1).filter(i=>i>=0);for(let k=0;k<8&&f.length;k++){alt(f.splice(Math.floor(Math.random()*f.length),1)[0]);edits++}rw=true;show()};
-const setKind=k=>{kind=k;press(k,k==='open'?'fixed':'open');$('swap').disabled=k==='fixed';$('swap').style.opacity=k==='fixed'?.4:1;write(true);show()};
-$('open').onclick=()=>setKind('open');$('fixed').onclick=()=>setKind('fixed');
-$('kr').onclick=()=>{good=true;press('kr','kw');show()};$('kw').onclick=()=>{good=false;press('kw','kr');show()};$('len').oninput=show;
-write(true,seeded(4));show();
-
-// 6. The whole flow, run on one real toy text
-const O=['#e07b00','#4d7420','#2b6f9e','#7a3b8f'],SL=slots.open,AT=6; // AT: the word we follow
-let fl={wm:true,ed:false,bad:false},step=1,T,timer=null;
-const wat=(c,i)=>SL[i].o[c[i]],cxt=(c,i)=>{const a=[];for(let j=Math.max(0,i-4);j<i;j++)a.push(wat(c,j).toLowerCase());return a.join(' ')};
-const compose=rnd=>{const c=[],T={c};SL.forEach((q,i)=>{const p=q.o.map(()=>1/q.o.length),x=cxt(c,i),sc=(o,r)=>g(KEY,x,q.o[o].toLowerCase(),r);
-  if(!fl.wm){c[i]=draw(p,rnd);return}
-  let m=Array.from({length:8},()=>draw(p,rnd));const all=[m];
-  for(let r=0;r<3;r++){const o=[];for(let k=0;k<m.length;k+=2){const a=sc(m[k],r),b=sc(m[k+1],r);o.push(a===b?m[k+(rnd()<.5?0:1)]:a>b?m[k]:m[k+1])}all.push(m=o)}
-  c[i]=m[0];if(i===AT)T.all=all});
- const e=c.slice(),ch=new Set(),f=SL.map((q,i)=>q.o.length>1?i:-1).filter(i=>i>=0);for(let k=0;k<20;k++){const i=f.splice(Math.floor(rnd()*f.length),1)[0],l=SL[i].o.length;e[i]=(e[i]+1+Math.floor(rnd()*(l-1)))%l;ch.add(i)}
- T.e=e;T.ch=ch;return T};
-const flow=()=>{const w=fl.wm,o=SL[AT].o,x=cxt(T.c,AT),sd=seedOf(KEY,x),said=T.c.slice(AT-4,AT).map((_,i)=>wat(T.c,AT-4+i)).join(' '),out=fl.ed?T.e:T.c,k=fl.bad?'papaya-7':KEY,v=SL.map((_,i)=>[0,1,2].reduce((a,r)=>a+g(k,cxt(out,i),wat(out,i).toLowerCase(),r),0)),n=SL.length,av=v.reduce((a,b)=>a+b)/(3*n),th=.5+2.326*.5/Math.sqrt(3*n),yes=av>=th,pick=wat(T.c,AT),so=T.c.slice(0,AT).map((_,i)=>wat(T.c,i)).join(' ');
- const bracketOf=()=>`<span class="tn">${T.all.map((a,r)=>{let h='';
-  if(r===3)h=`<span class="pr w"><u class="up" style="--o:${O[a[0]]}">${o[a[0]]}</u></span>`;
-  else for(let i=0;i<a.length;i+=2){const p=[a[i],a[i+1]],z=p.map(q=>g(KEY,x,o[q].toLowerCase(),r)),wn=p.indexOf(T.all[r+1][i/2]);
-   h+=`<span class="pr">${p.map((q,j)=>`<u class="${j===wn?'up':'dn'}" style="--o:${O[q]}">${o[q]}<i class="${z[j]?'one':''}">${z[j]}</i></u>`).join('')}${p[0]!==p[1]&&z[0]===z[1]?'<em>tie: coin flip</em>':''}</span>`}
-  return`<span class="rd"><b>${r===3?'Winner':'Round '+(r+1)}</b><span class="ps">${h}</span></span>`}).join('')}</span>`,box=(id,t,b,off)=>{const e=$(id);e.innerHTML=`<strong>${t}</strong><span>${b}</span>`;e.classList.toggle('off',!!off)};
- box('f1','Text so far',`${so} <b>…</b>`);
- box('f2','Model’s chances',`<span class="ob">${o.map((q,i)=>`<i style="--o:${O[i]}"></i><span>${q}</span>`).join('')}</span><span style="display:block;margin-top:6px">${100/o.length}% each</span>`);
- box('f3','Secret scorecard',w?`<span class="oc"><span>Round</span><b>1</b><b>2</b><b>3</b>${o.map(q=>`<span>${q}</span>${[0,1,2].map(r=>`<i class="${g(KEY,x,q.toLowerCase(),r)?'one':''}">${g(KEY,x,q.toLowerCase(),r)}</i>`).join('')}`).join('')}</span>`:'Skipped',!w);
- box('f4','Tournament',w?bracketOf():'Skipped. The word is drawn by plain lottery.',!w);
- box('f5','Next word',`<span class="hug">${pick}</span><span class="sm">then repeat for every word</span>`);
- $('fk').innerHTML=`<strong>Secret key</strong><code>${KEY}</code>`+(fl.bad?'<span>Detector is using papaya-7</span>':'');
- box('f6','Out in the world',`<span class="cells">${SL.map((_,i)=>`<i class="${fl.ed&&T.ch.has(i)?'ed':''}"></i>`).join('')}</span><span style="display:block;margin-top:6px">${fl.ed?`${n} words, 20 reworded`:`${n} words, unchanged`}</span>`);
- box('f7','Scorecards rebuilt',`<span class="cells">${v.map(a=>`<i class="s${a}"></i>`).join('')}</span><span style="display:block;margin-top:6px">darker means more 1s</span>`);
- box('f8','Average score',`<span class="hug">${av.toFixed(2)}</span><span style="display:block;margin-top:6px">0.50 is pure chance</span>`);
- box('f9','Verdict',`<span class="hug">${yes?'Watermark found':'No watermark found'}</span><span class="ml" style="margin-top:14px"><i style="width:${X(av)}%"></i><u style="left:${X(th)}%"></u></span><span style="display:block;margin-top:8px">The line to pass is ${th.toFixed(2)}</span>`);
- const wins=[0,1,2].map(r=>g(KEY,x,pick.toLowerCase(),r)).join(', ');
- const M=[,
- ['Start with the text so far',`The AI has written “${so}” and needs the next word. We follow this one word through the top row.`],
- ['The model gives its chances',`The model offers ${o.length} words that fit: ${o.join(', ')}. In this toy example each is equally likely. A real model gives chances to its whole vocabulary.`],
- ['The key makes a scorecard',w?`The last four words, “${said}”, and the secret key are hashed into the seed ${sd}. Each word then gets three secret scores, one for each round of the tournament. In a match, 1 beats 0.`:'With no watermark, the key is never used and no scorecard is made.'],
- ['The tournament picks a winner',w?`Eight words are drawn at random from the model’s chances, so repeats are normal. Neighbours in the draw are paired: 1st with 2nd, 3rd with 4th, and so on. The higher score wins, and winners are paired the same way.`:'With no watermark there is no tournament. The model simply draws a word by chance.'],
- ['The word is written, then the loop repeats',w?`“${pick}” wins, with scores ${wins}. It joins the text, and the top row runs again for the next word, until all ${n} words are written.`:`“${pick}” is drawn and joins the text. The top row runs again until all ${n} words are written.`],
- ['The text goes out into the world',fl.ed?'Someone rewords 20 words, shown in orange. Each change also spoils the scorecards of the next four words.':'The text is copied, posted or handed in. It looks like ordinary writing, and nothing extra is attached to it.'],
- ['The detector rebuilds the scorecards',fl.bad?'The detector uses the wrong key, so it rebuilds the wrong scorecards. The scores it reads are random.':'Using the same key, the detector recalculates the scores of every word. It needs only the text and the key, not the AI model.'],
- ['It averages all the scores',`${n} words × 3 rounds gives ${3*n} scores of 0 or 1. ${v.reduce((a,b)=>a+b)} of them are 1s, so the average is ${av.toFixed(2)}. Without a watermark it would be near 0.50.`],
- ['It compares the average with a line',yes?(w&&!fl.bad?`${av.toFixed(2)} passes the line. ${fl.ed?'Enough of the signature survived the rewording.':'Chance alone would do this only about 1 time in 100.'}`:`${av.toFixed(2)} passes the line, but this is a false alarm. Chance does this about 1 time in 100.`):`${av.toFixed(2)} does not pass the line. ${!w?'That is correct: this text was never watermarked.':fl.bad?'The watermark is there, but only the right key can reveal it.':fl.ed?'The rewording has removed too much of the signature.':'The watermark is there, but this text holds too little evidence.'}`]];
- $('tell').innerHTML=`<h3>Step ${step} of 9: ${M[step][0]}</h3><p>${M[step][1]}</p>`;
- for(let i=1;i<10;i++){const e=$('f'+i);e.classList.toggle('on',i===step);if(i===step)e.setAttribute('aria-current','step');else e.removeAttribute('aria-current')}
- $('fk').classList.toggle('on',step===7||step===3&&w);
- $('fb1').disabled=step===1;$('fb1').style.opacity=step===1?.45:1;$('fn1').textContent=step===9?'Start again':'Next step';$('fp').textContent=timer?'Pause':'Play all';
- ['wm','ed','bad'].forEach((q,i)=>$('w'+(i+1)).setAttribute('aria-pressed',String(q==='wm'?!fl.wm:fl[q])));wires()};
-// Arrows are drawn from where the boxes actually sit, so they follow every screen size
-const wires=()=>{const R=$('map').getBoundingClientRect(),b=i=>{const r=$('f'+i).getBoundingClientRect();return{l:r.left-R.left,r:r.right-R.left,t:r.top-R.top,b:r.bottom-R.top,x:(r.left+r.right)/2-R.left,y:(r.top+r.bottom)/2-R.top}},B=[,1,2,3,4,5,6,7,8,9].map((_,i)=>i?b(i):0),K=b('k'),tall=innerWidth<=700,w=fl.wm,E=[];
- const add=(d,s,no)=>E.push(`<path class="ln ${step===s?'hot':no?'no':''}" d="${d}" marker-end="url(#${step===s?'ah':'an'})"/>`);
- for(let i=1;i<9;i++){const a=B[i],c=B[i+1],skip=!w&&(i===2||i===3||i===4);let d;
-  if(c.t>=a.b){const v=a.r-a.l<c.r-c.l?a.x:c.x;d=`M${v} ${a.b+2}V${c.t-9}`}else if(c.l>a.l)d=`M${a.r+2} ${a.y}H${c.l-9}`;else d=`M${a.l-2} ${a.y}H${c.r+9}`;add(d,i+1,skip)}
- const gx=tall?6:12;add(`M${B[5].l-2} ${B[5].y}H${gx}V${B[1].y}H${B[1].l-9}`,5);add(`M${K.l-2} ${B[3].y}H${B[3].r+9}`,3,!w);add(`M${K.l-2} ${B[7].y}H${B[7].r+9}`,7);
- $('loop').style.top=(B[1].y+B[5].y)/2-80+'px';
- $('wires').innerHTML='<defs>'+[['an','#8a5a00',4],['ah','#33102b',3]].map(([i,c,z])=>`<marker id="${i}" viewBox="0 0 10 10" refX="3" refY="5" markerWidth="${z}" markerHeight="${z}" orient="auto"><path d="M0 0L10 5L0 10Z" fill="${c}"/></marker>`).join('')+'</defs>'+E.join('')};
-const halt=()=>{clearInterval(timer);timer=null},go=i=>{step=i;flow();if(innerWidth<=700)$('f'+i).scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
-for(let i=1;i<10;i++)$('f'+i).onclick=()=>{halt();go(i)};$('fk').onclick=()=>{halt();go(step===3?7:3)};
-$('fn1').onclick=()=>{halt();go(step%9+1)};$('fb1').onclick=()=>{halt();go(Math.max(1,step-1))};
-$('fp').onclick=()=>{if(timer){halt();return flow()}if(step===9)step=1;timer=setInterval(()=>{if(step>=8)halt();go(step+1)},4500);flow()};
-$('fw').onclick=()=>{T=compose(Math.random);flow()};
-$('w1').onclick=()=>{fl.wm=!fl.wm;T=compose(seeded(FS));flow()};$('w2').onclick=()=>{fl.ed=!fl.ed;flow()};$('w3').onclick=()=>{fl.bad=!fl.bad;flow()};
-const FS=17;T=compose(seeded(FS));flow();const mo=new ResizeObserver(wires);mo.observe($('map'));document.fonts?.ready.then(wires);
-
-// 7. Detection chart, read by eye from Figure 3a
-const L=[50,100,200,300,400],A=[22,50,70,77,87],B=[18,34,60,68,74];
-const fig=()=>{const s=$('fig'),w=s.clientWidth,h=320,k=+$('tok').value,x=v=>44+(v-50)/350*(w-62),y=v=>h-44-v/100*(h-70),ln=(d,c)=>`<polyline points="${d.map((v,i)=>x(L[i])+','+y(v)).join(' ')}" fill="none" stroke="${c}" stroke-width="3.500"/>`+d.map((v,i)=>`<circle cx="${x(L[i])}" cy="${y(v)}" r="${i===k?8:4}" fill="${c}"/>`).join('');
- s.innerHTML=[0,25,50,75,100].map(v=>`<line x1="44" x2="${w-10}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text class="s" x="38" y="${y(v)+5}" text-anchor="end">${v}%</text>`).join('')+`<line x1="${x(L[k])}" x2="${x(L[k])}" y1="${y(100)}" y2="${y(0)}" stroke="var(--ink)" stroke-dasharray="4 4"/>`+ln(B,'var(--soft)')+ln(A,'var(--pink)')+L.map(v=>`<text class="s" x="${x(v)}" y="${h-22}" text-anchor="middle">${v}</text>`).join('')+`<text class="s" x="${w/2+14}" y="${h-3}" text-anchor="middle">Length in tokens</text><text class="s" x="2" y="12">Watermarked texts caught (%)</text><text x="${x(230)}" y="${y(85)}" text-anchor="middle" style="fill:var(--pink)">SynthID-Text</text><text x="${x(320)}" y="${y(52)}" text-anchor="middle" style="fill:var(--soft)">Gumbel sampling</text>`;
- $('tl').textContent=L[k];$('fl').textContent=`At ${L[k]} tokens, it catches about ${A[k]} of every 100 watermarked texts. The rival catches about ${B[k]}.`};
-$('tok').oninput=fig;const ro=new ResizeObserver(fig);ro.observe($('fig'));
-
-// 8. Human ratings: preferred watermarked, preferred unmarked, ties (high + low quality)
-$('rate').innerHTML=[['Grammar and flow',369,328,2303],['Relevance',358,325,2317],['Correctness',450,460,2090],['Helpfulness',793,751,1456],['Overall quality',859,805,1336]].map(([n,a,b,t])=>`<div class="q">${n}<div class="st"><i style="width:${a/30}%">${a}</i><i style="width:${t/30}%">${t}</i><i style="width:${b/30}%">${b}</i></div></div>`).join('');
-}
-</script>
 </body></html>

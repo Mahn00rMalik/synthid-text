@@ -1,0 +1,21 @@
+prompt_id,prompt,attack,p_value,detected_at_alpha=0.01
+0,The future of renewable energy depends on,original,1.5627427159370622e-09,True
+0,The future of renewable energy depends on,delete_20pct,0.0023263534881016413,True
+0,The future of renewable energy depends on,delete_50pct,0.5115140726343017,False
+0,The future of renewable energy depends on,paraphrase,0.6483061319113432,False
+1,"In a small village nestled between two mountains,",original,2.0787878346584712e-36,True
+1,"In a small village nestled between two mountains,",delete_20pct,1.3513844803262981e-10,True
+1,"In a small village nestled between two mountains,",delete_50pct,0.7652696480578272,False
+1,"In a small village nestled between two mountains,",paraphrase,0.8000250652541807,False
+2,The history of artificial intelligence began with,original,1.9674455896448933e-25,True
+2,The history of artificial intelligence began with,delete_20pct,5.692689017412646e-09,True
+2,The history of artificial intelligence began with,delete_50pct,0.14155102026858368,False
+2,The history of artificial intelligence began with,paraphrase,0.011658144821436397,False
+3,Climate change is one of the most pressing challenges of,original,6.656737977024358e-28,True
+3,Climate change is one of the most pressing challenges of,delete_20pct,1.958249916356689e-08,True
+3,Climate change is one of the most pressing challenges of,delete_50pct,0.018317601807559123,False
+3,Climate change is one of the most pressing challenges of,paraphrase,0.8765080178982607,False
+4,The benefits of regular exercise include,original,9.200935779217397e-17,True
+4,The benefits of regular exercise include,delete_20pct,5.928989726098382e-10,True
+4,The benefits of regular exercise include,delete_50pct,0.34097943440385575,False
+4,The benefits of regular exercise include,paraphrase,0.7380614528855394,False

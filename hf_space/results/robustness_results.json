@@ -1,0 +1,134 @@
+{
+  "config": {
+    "model_name": "gpt2",
+    "seed": 0,
+    "ngram_len": 5,
+    "key": 654,
+    "depth": 30,
+    "context_history_size": 1024,
+    "num_leaves": 2,
+    "skip_first_ngram_calls": true,
+    "top_k": 40,
+    "temperature": 0.7,
+    "top_p": 0.99,
+    "max_new_tokens": 64,
+    "detect_threshold": 0.01
+  },
+  "results": [
+    {
+      "prompt": "The future of renewable energy depends on",
+      "original": {
+        "text": " a fundamental transformation of the current energy mix to meet the needs of the future.\n\nThe Renewable Energy Laboratory is a research and development laboratory with a focus on the future of renewable energy and the development of new and innovative technologies. The Laboratory is fully funded by the European Renewable Energy Agency, and its activities are",
+        "p_value": 1.1094563654873546e-08,
+        "detected": true
+      },
+      "delete_20pct": {
+        "text": " a fundamental transformation of the current energy mix to meet the needs of the future.\n\nThe Renewable Energy Laboratory is a research and development laboratory a focus on the future of renewable energy and development of new and technologies. The Laboratory is fully by the European Renewable Energy and its activities",
+        "p_value": 0.004218504484645866,
+        "detected": true
+      },
+      "delete_50pct": {
+        "text": " a of current to meet the of the Renewable Energy Laboratory is research and development focus on the of energy and development new and The fully by European Renewable its activities",
+        "p_value": 0.5672983447436165,
+        "detected": false
+      },
+      "paraphrase": {
+        "text": "A significant restructuring of the existing energy landscape to address the demands of the upcoming period.\n\nThe Renewable Energy Research Institute is an R&D facility dedicated to exploring the advancements in renewable energy sources and the creation of cutting-edge technological innovations. This institute receives comprehensive financial support from the European Renewable Energy Foundation and actively engages in various projects and initiatives aimed at advancing sustainable energy solutions.",
+        "p_value": 0.730879910132703,
+        "detected": false
+      }
+    },
+    {
+      "prompt": "In a small village nestled between two mountains,",
+      "original": {
+        "text": " a man named Hao was looking out at the sea.\n\n\"So far, we've only been able to observe the sky.\"\n\n\"But, we're still at a distance. I can't see the sky at all. But, I can see what's about to happen. The sky is so",
+        "p_value": 1.4448042315060893e-10,
+        "detected": true
+      },
+      "delete_20pct": {
+        "text": " a man named Hao was looking out at the sea.\n\n\"So far, we've only been able to observe the sky.\"\n\n\"But, we're still at a distance. can't see the sky at all. But, I can what's about to happen. sky is so",
+        "p_value": 9.180747717966756e-06,
+        "detected": true
+      },
+      "delete_50pct": {
+        "text": " a Hao looking the sea.\n\n\"So far, only been to observe the sky.\"\n\n\"But, still at a see the sky all. I can what's to happen. is",
+        "p_value": 0.8791237993169663,
+        "detected": false
+      },
+      "paraphrase": {
+        "text": "A man named Hao was gazing at the ocean.\n\nAs yet, our observations have focused solely on the heavens above.\n\nHowever, despite this, we remain in an indistinct vantage point; it is unclear how close we may be. Yet, I am certain of one thing - there exists an impending event that is visible from this distant location. The horizon appears to be teeming with activity, suggesting a significant change is imminent.",
+        "p_value": 0.6887021692269524,
+        "detected": false
+      }
+    },
+    {
+      "prompt": "The history of artificial intelligence began with",
+      "original": {
+        "text": " a study by the German mathematician and Nobel Laureate Hans-Hermann Hoppe in 1935, in which he found that the human brain was not capable of self-awareness in the face of real-time events.\n\nThe research, known as the Deep Learning model, was first described in the early 1950s",
+        "p_value": 1.6004640975092996e-12,
+        "detected": true
+      },
+      "delete_20pct": {
+        "text": " a study by the German mathematician and Nobel Laureate Hans-Hermann Hoppe in 1935, in which he found that the human brain was not capable self-awareness in the face of real-time events.\n\nThe research, known the Deep Learning model, first described in the early",
+        "p_value": 1.939508868975944e-05,
+        "detected": true
+      },
+      "delete_50pct": {
+        "text": " a the mathematician Laureate Hans-Hermann Hoppe 1935, in he found that the brain was not in the face real-time research, known the Learning model, described early",
+        "p_value": 0.8924303955105058,
+        "detected": false
+      },
+      "paraphrase": {
+        "text": "A study conducted by the renowned German mathematician and Nobel laureate Hans-Hermann Hoppe in 1935 revealed that the human mind could not attain self-awareness during actual experiences.\n\nThis research is referred to as the Deep Learning model, which was initially introduced in the late 1940s or early 1950s.",
+        "p_value": 0.12005609378287009,
+        "detected": false
+      }
+    },
+    {
+      "prompt": "Climate change is one of the most pressing challenges of",
+      "original": {
+        "text": " our time, and we've taken steps to address it.\n\nClimate change is one of the most pressing challenges of our time, and we've taken steps to address it. The United States and its allies must act now to stop the spread of this dangerous and dangerous threat to world peace. We must not allow another",
+        "p_value": 2.403878186857043e-10,
+        "detected": true
+      },
+      "delete_20pct": {
+        "text": " our time, and we've taken steps to address it.\n\nClimate change is one of the most pressing challenges of our time, and we've taken steps address it. The United States and its allies must now to stop the of this dangerous and dangerous to world peace. We must allow another",
+        "p_value": 0.0024354338014238317,
+        "detected": true
+      },
+      "delete_50pct": {
+        "text": " our we've steps it.\n\nClimate change is of the pressing challenges of our and we've taken it. The United and allies must now stop the this dangerous to peace. We another",
+        "p_value": 0.8492625488713159,
+        "detected": false
+      },
+      "paraphrase": {
+        "text": "Our era, and we have made efforts to tackle it.\n\nThe urgency of climate change cannot be overstated; it remains a critical issue of our time. It threatens global stability and requires immediate action from nations like ours and our allies to halt the escalation of this perilous situation that endangers international peace. We should not delay in taking decisive measures to prevent an even greater catastrophe.",
+        "p_value": 0.9930118356508768,
+        "detected": false
+      }
+    },
+    {
+      "prompt": "The benefits of regular exercise include",
+      "original": {
+        "text": " a reduction in body fat and a reduction in obesity.\n\nThe research, published in the journal Circulation, showed that people with anorexia nervosa can be helped by regular exercise and have less risk of developing a new disorder.\n\nIt found that people with anorexia nervosa had a greater risk",
+        "p_value": 7.594424517691354e-10,
+        "detected": true
+      },
+      "delete_20pct": {
+        "text": " a reduction in body fat and a reduction in obesity.\n\nThe research, published in the journal Circulation, showed that people with anorexia nervosa can be by regular exercise and have less risk of developing new disorder.\n\nIt found that with anorexia nervosa had a risk",
+        "p_value": 1.06288086161525e-08,
+        "detected": true
+      },
+      "delete_50pct": {
+        "text": " a body and in obesity.\n\nThe research, in the Circulation, showed that people anorexia nervosa can regular exercise and less of developing new found that anorexia a risk",
+        "p_value": 0.29993024193440015,
+        "detected": false
+      },
+      "paraphrase": {
+        "text": "A decrease in body fat and a reduced likelihood of becoming obese was demonstrated through the study presented in the Circulation journal. The findings indicated that individuals suffering from anorexia nervosa could benefit from regular physical activity and exhibited a lower risk of developing another mental health condition. The research uncovered that patients with anorexia nervosa faced a higher probability of experiencing additional disorders compared to those who did not suffer from this eating disorder.",
+        "p_value": 0.45909957314724364,
+        "detected": false
+      }
+    }
+  ]
+}

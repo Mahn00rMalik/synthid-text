@@ -1,0 +1,134 @@
+{
+  "config": {
+    "model_name": "gpt2",
+    "seed": 0,
+    "ngram_len": 5,
+    "key": 654,
+    "depth": 30,
+    "context_history_size": 1024,
+    "num_leaves": 2,
+    "skip_first_ngram_calls": true,
+    "top_k": 40,
+    "temperature": 0.7,
+    "top_p": 0.99,
+    "max_new_tokens": 256,
+    "detect_threshold": 0.01
+  },
+  "results": [
+    {
+      "prompt": "The future of renewable energy depends on",
+      "original": {
+        "text": " a fundamental transformation of the current energy mix to meet the needs of the future.\n\nThe Renewable Energy Laboratory is a research and development laboratory with a focus on the future of renewable energy and the development of new and innovative technologies. The Laboratory is fully funded by the European Renewable Energy Agency, and its activities are supported by the European Renewable Energy Agency and the European Renewable Energy Agency (ERTA).",
+        "p_value": 1.5627427159370622e-09,
+        "detected": true
+      },
+      "delete_20pct": {
+        "text": " a fundamental transformation of the current energy mix to meet the needs of the future.\n\nThe Renewable Energy Laboratory is a research and development laboratory a focus on the future of renewable energy and development of new and technologies. The Laboratory is fully by the European Renewable Energy and its activities supported by the European Renewable Energy Agency and the European Renewable Energy Agency",
+        "p_value": 0.0023263534881016413,
+        "detected": true
+      },
+      "delete_50pct": {
+        "text": " a of current to meet the of the Renewable Energy Laboratory is research and development focus on the of energy and development new and The fully by European Renewable its activities supported by the European Renewable Energy Agency and European Energy",
+        "p_value": 0.5115140726343017,
+        "detected": false
+      },
+      "paraphrase": {
+        "text": "A significant restructuring of the existing energy landscape to address the demands of the upcoming period will be implemented. The Renewable Energy Research Institute is dedicated to exploring the potential for renewable energy sources and developing cutting-edge technological solutions. This institute receives substantial funding from the European Renewable Energy Fund, which ensures that its endeavors are well-supported. Additionally, it benefits from the cooperation of both the European Renewable Energy Agency and the European Electricity Transmission Association.",
+        "p_value": 0.6483061319113432,
+        "detected": false
+      }
+    },
+    {
+      "prompt": "In a small village nestled between two mountains,",
+      "original": {
+        "text": " a man named Hao was looking out at the sea.\n\n\"So far, we've only been able to observe the sky.\"\n\n\"But, we're still at a distance. I can't see the sky at all. But, I can see what's about to happen. The sky is so bright that I can see the sky. The sky is full of stars!\"\n\nHao's expression was filled with fear, as if he did not understand the meaning of words.\n\n\"I see. Even though it is a bit dark, there is still a lot of light coming from the sky. That's when I think about what's going on. It may be that the sky is going to become brighter tomorrow, or it may be that the sky is going to become a very bright place tomorrow. The sky is full of stars, and we are getting closer and closer to the world. But, the sky is still full of stars, and the sky is so full of stars that I don't see anything, but I can see the sky. I'm still afraid.\"\n\nHao had no idea what to say.\n\n\"This is the kind of thing that should happen. I'll let you know if there is anything",
+        "p_value": 2.0787878346584712e-36,
+        "detected": true
+      },
+      "delete_20pct": {
+        "text": " a man named Hao was looking out at the sea.\n\n\"So far, we've only been able to observe the sky.\"\n\n\"But, we're still at a distance. can't see the sky at all. But, I can what's about to happen. sky is so bright that can see the sky. The is full of expression was filled with fear, as if he did not understand the meaning see. Even though is a bit dark, there is still a lot of light coming from the sky. That's when I think about what's on. It may be that the is going to become or may be that the is going to become a very tomorrow. is full of and are getting closer and to But, sky is still full stars, and sky is so full of stars I don't see anything, but I can see the I'm still had no idea what to say.\n\n\"This is the kind of thing that should let you know if there is anything",
+        "p_value": 1.3513844803262981e-10,
+        "detected": true
+      },
+      "delete_50pct": {
+        "text": " a Hao looking the sea.\n\n\"So far, only been to observe the sky.\"\n\n\"But, still at a see the sky all. I can what's to happen. is that can the sky. full of expression was filled with fear, as if he not the see. Even is a bit dark, there is still lot light coming from the sky. That's I think about what's on. may be the going become or may be that the is going to very tomorrow. full of closer to But, is still full stars, and sky is of see anything, can the I'm idea is the kind of should know there is",
+        "p_value": 0.7652696480578272,
+        "detected": false
+      },
+      "paraphrase": {
+        "text": "A man named Hao looked out at the sea.\n\nSo far, all we have observed is the sky.\n\nBut, we are still some distance away. I cannot see the sky clearly. However, I can sense something approaching. The sky appears extremely bright, so much so that I can even see the sky itself. There are an abundance of stars in the sky!\n\nThe look on Hao’s face was one of trepidation, as if he didn’t grasp the essence of his words.\n\n\"It seems clear enough. Despite being somewhat dim, there is still quite a lot of light emanating from the sky. That prompts me to consider what might unfold tomorrow. It could be that the sky will grow brighter, or perhaps it will transform into a particularly luminous setting. The sky is brimming with stars, and our approach is drawing ever nearer. Still, the sky remains thick with stars. To my eyes, the sky has vanished entirely; yet, I can indeed perceive the sky. My dread persists.\"\n\nHao was completely at a loss for words.",
+        "p_value": 0.8000250652541807,
+        "detected": false
+      }
+    },
+    {
+      "prompt": "The history of artificial intelligence began with",
+      "original": {
+        "text": " a study by the German mathematician and Nobel Laureate Hans-Hermann Hoppe in 1935, in which he found that the human brain was not capable of self-awareness in the face of real-time events.\n\nThe research, known as the Deep Learning model, was first described in the early 1950s by the American physicist Robert Nozick, who was working on a mathematical model of neural networks.\n\nHowever, the study was later discredited, and the findings were published in the journal Nature in 1952.\n\nThe researchers then used the deep learning model to develop the human brain and also to develop algorithms for improving intelligence.\n\nHermann Hoppe\n\nHermann Hoppe, who was also the creator of the Deep Learning model, died in 2003 aged 96.",
+        "p_value": 1.9674455896448933e-25,
+        "detected": true
+      },
+      "delete_20pct": {
+        "text": " a study by the German mathematician and Nobel Laureate Hans-Hermann Hoppe in 1935, in which he found that the human brain was not capable self-awareness in the face of real-time events.\n\nThe research, known the Deep Learning model, first described in the early by the American physicist Robert who was working a mathematical model of neural networks.\n\nHowever, the study was later discredited, and the published in the Nature in 1952.\n\nThe researchers then used the deep learning model to develop the human brain and also to develop algorithms for intelligence.\n\nHermann Hoppe\n\nHermann Hoppe, who was also creator of the Deep died 2003 aged 96.",
+        "p_value": 5.692689017412646e-09,
+        "detected": true
+      },
+      "delete_50pct": {
+        "text": " a the mathematician Laureate Hans-Hermann Hoppe 1935, in he found that the brain was not in the face real-time research, known the Learning model, described early by American physicist was working a mathematical model of neural networks.\n\nHowever, the study later and published in Nature in 1952.\n\nThe researchers then used the learning to develop the human brain and to develop algorithms for intelligence.\n\nHermann Hoppe, who also of Deep died 2003 aged 96.",
+        "p_value": 0.14155102026858368,
+        "detected": false
+      },
+      "paraphrase": {
+        "text": "A study conducted by the German mathematician and Nobel laureate Hans-Hermann Hoppe in 1935 revealed that the human brain lacked the ability to achieve self-awareness during real-time situations.\n\nThis research, termed the Deep Learning model, was initially introduced by the American physicist Robert Nozick in the mid-1950s when he developed a theoretical framework for studying neural networks mathematically.\n\nDespite its initial success, this study faced significant criticism over time. In fact, it wasn’t until 1952 that these findings were formally published in the prestigious scientific journal Nature.\n\nSubsequently, scientists built upon the insights provided by the Deep Learning model by leveraging its methodologies to construct an artificial version of the human brain and to create advanced algorithms aimed at enhancing cognitive abilities.\n\nHermann Hoppe is remembered for his pioneering work with the Deep Learning model; however, he passed away in 2003 at the age of 96.\n\nIn essence, the history of artificial intelligence involves a series of studies like the Deep Learning model, each advancing our understanding of how the human brain functions and evolves through computational means.",
+        "p_value": 0.011658144821436397,
+        "detected": false
+      }
+    },
+    {
+      "prompt": "Climate change is one of the most pressing challenges of",
+      "original": {
+        "text": " our time, and we've taken steps to address it.\n\nClimate change is one of the most pressing challenges of our time, and we've taken steps to address it. The United States and its allies must act now to stop the spread of this dangerous and dangerous threat to world peace. We must not allow another decade to pass without action by governments, the international community, and the public to ensure that we all remain vigilant to protect our security, prosperity, and the integrity of our democratic institutions.\n\nWe must not allow another decade to pass without action by governments, the international community, and the public to ensure that we all remain vigilant to protect our security, prosperity, and the integrity of our democratic institutions. The United Nations must step up to the plate and do so through the United Nations Framework Convention on Climate Change.\n\nSteps must be taken to prevent the spread of climate change by:\n\nEnforcing international commitments to limit its impacts\n\nEnforcing international commitments to limit its impacts Resisting the use of technologies that reduce emissions\n\nResisting the use of technologies that reduce emissions Developing and implementing effective and sustainable technologies that are based on a shared global agreement that would provide for the development, deployment, and management of renewable energy sources\n\n",
+        "p_value": 6.656737977024358e-28,
+        "detected": true
+      },
+      "delete_20pct": {
+        "text": " our time, and we've taken steps to address it.\n\nClimate change is one of the most pressing challenges of our time, and we've taken steps address it. The United States and its allies must now to stop the of this dangerous and dangerous to world peace. We must allow another decade pass without action by governments, the international community, and the public to ensure all remain vigilant protect our security, prosperity, and the integrity of our democratic institutions.\n\nWe must not allow another decade to pass without action by the international community, and the public ensure that we all to our security, prosperity, and integrity of our democratic institutions. The must to the plate do through the United Nations Convention Change.\n\nSteps be taken to prevent spread of change by:\n\nEnforcing international commitments to limit impacts\n\nEnforcing international commitments to limit its impacts Resisting the of technologies reduce emissions\n\nResisting the use of technologies that reduce emissions Developing and implementing effective technologies that are based on a shared global agreement that would for the deployment, and management of renewable energy sources\n\n",
+        "p_value": 1.958249916356689e-08,
+        "detected": true
+      },
+      "delete_50pct": {
+        "text": " our we've steps it.\n\nClimate change is of the pressing challenges of our and we've taken it. The United and allies must now stop the this dangerous to peace. We another decade pass without action by governments, the international community, the to all remain protect our security, prosperity, and the integrity our institutions.\n\nWe must not allow another decade pass without action by the community, and public that all to our security, prosperity, and integrity of our The must the plate United Convention Change.\n\nSteps taken to prevent spread of change by:\n\nEnforcing to commitments to impacts the of the that reduce emissions Developing effective are on a agreement would deployment, management of renewable",
+        "p_value": 0.018317601807559123,
+        "detected": false
+      },
+      "paraphrase": {
+        "text": "Our era has arrived, and we have acted accordingly to confront it head-on.\n\nThe urgency of climate change remains unparalleled as a significant challenge to global stability. It is imperative that countries, both domestically and internationally, immediately take action to curb this perilous situation aimed at maintaining global peace.\n\nTo safeguard our nation's security, economic well-being, and democratic governance, each government, the international community, and the populace should remain steadfast in their vigilance until such issues are resolved by adopting comprehensive measures. \n\nIt is essential for nations worldwide to align with multilateral organizations like the United Nations to enhance cooperation, particularly within the framework of the UN Framework Convention on Climate Change. \n\nEfforts must be made to halt the escalation of climate change by enforcing existing obligations to minimize its effects and resisting the exploitation of technology that diminishes carbon emissions. Additionally, innovative solutions must be developed and implemented effectively and sustainably. These strategies shall stem from a universal agreement on renewable energy generation.",
+        "p_value": 0.8765080178982607,
+        "detected": false
+      }
+    },
+    {
+      "prompt": "The benefits of regular exercise include",
+      "original": {
+        "text": " a reduction in body fat and a reduction in obesity.\n\nThe research, published in the journal Circulation, showed that people with anorexia nervosa can be helped by regular exercise and have less risk of developing a new disorder.\n\nIt found that people with anorexia nervosa had a greater risk of developing multiple sclerosis (MS) and other autoimmune disorders, as well as a decrease in the risk of cardiovascular disease.\n\n\"This study shows that the diet and physical activity of people with anorexia nervosa is not only beneficial, but has many benefits,\" said Dr Peter Cresswell, from the University of Nottingham.\n\n\"The benefits of regular exercise include a reduction in body fat and a reduction in obesity.\"\n\nDr Cresswell added: \"The benefits of regular exercise include a reduction in body fat and a reduction in obesity.\n\n\"The evidence is clear that regular exercise can improve your quality of life and improve your quality of life in the long run.\"",
+        "p_value": 9.200935779217397e-17,
+        "detected": true
+      },
+      "delete_20pct": {
+        "text": " a reduction in body fat and a reduction in obesity.\n\nThe research, published in the journal Circulation, showed that people with anorexia nervosa can be by regular exercise and have less risk of developing new disorder.\n\nIt found that with anorexia nervosa had a risk of developing multiple sclerosis and other autoimmune as well as a decrease in the risk of cardiovascular disease.\n\n\"This study shows diet and physical of people with anorexia nervosa is not only beneficial, but has many benefits,\" said Dr Peter Cresswell, from the University of benefits of regular exercise include a in body fat and in Cresswell added: \"The benefits regular exercise include a reduction in and in obesity.\n\n\"The evidence clear regular exercise can improve quality and your quality of life the long",
+        "p_value": 5.928989726098382e-10,
+        "detected": true
+      },
+      "delete_50pct": {
+        "text": " a body and in obesity.\n\nThe research, in the Circulation, showed that people anorexia nervosa can regular exercise and less of developing new found that anorexia a risk developing multiple other autoimmune as well as a decrease in the risk cardiovascular study diet and of people with anorexia nervosa is not beneficial, has many benefits,\" said Dr Peter from the University of benefits regular exercise a body and in Cresswell added: \"The benefits regular exercise include in and obesity.\n\n\"The evidence can quality and quality of life the long",
+        "p_value": 0.34097943440385575,
+        "detected": false
+      },
+      "paraphrase": {
+        "text": "A decrease in body fat and reduced risk of obesity were observed among individuals with anorexia nervosa through regular exercise according to a recent study published in the Journal of Circulation. The research revealed that patients suffering from anorexia nervosa could be positively impacted by consistent physical activities, thereby minimizing their likelihood of acquiring additional mental health issues such as multiple sclerosis (MS) and autoimmune disorders alongside decreasing the chance of experiencing cardiovascular diseases.\n\nDr. Peter Cresswell, a researcher at the University of Nottingham, emphasized the positive outcomes derived from this intervention. He stated that \"the diet and physical activity patterns of individuals with anorexia nervosa are both advantageous; they bring about substantial improvements.\" Specifically, he highlighted several advantages:\n\n1. A decrease in body fat,\n2. Reduction in obesity,\n\nThese findings underscore the potential for regular exercise to contribute significantly to overall health and wellbeing. Furthermore, it was noted that these benefits extend beyond short-term improvements to encompass longer-term enhancements in quality of life.",
+        "p_value": 0.7380614528855394,
+        "detected": false
+      }
+    }
+  ]
+}
